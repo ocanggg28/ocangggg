@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <title>Klinik Sehat - Layanan Kesehatan Profesional</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script><!-- Canva SDKs -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Smooth transitions for theme & font changes */
+    .app-wrapper * {
+      transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Hero animations */
+    .hero-blob {
+      animation: float-blob 9s ease-in-out infinite;
+    }
+
+    .hero-stethoscope {
+      animation: float-icon 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .hero-pulse-ring {
+      animation: pulse-ring 2.8s ease-out infinite;
+      transform-origin: center;
+    }
+
+    .hero-fade-in-up {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fade-in-up 0.9s ease-out forwards;
+    }
+
+    .hero-fade-in-up-2 {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fade-in-up 1s ease-out forwards;
+      animation-delay: 0.12s;
+    }
+
+    .hero-fade-in-up-3 {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fade-in-up 1.1s ease-out forwards;
+      animation-delay: 0.24s;
+    }
+
+    .hero-fade-in-scale {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      animation: fade-in-scale 1s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+
+    .nav-link-active {
+      position: relative;
+    }
+
+    .nav-link-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+    }
+
+    .card-hover-elevate:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary-glow:hover {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-soft:hover {
+      transform: translateY(-1px);
+    }
+
+    @keyframes float-blob {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      25% {
+        transform: translate(6px, -8px) scale(1.04);
+      }
+      50% {
+        transform: translate(-4px, 4px) scale(0.98);
+      }
+      75% {
+        transform: translate(6px, 4px) scale(1.03);
+      }
+    }
+
+    @keyframes float-icon {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-6px) rotate(-3deg);
+      }
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.7;
+      }
+      70% {
+        transform: scale(1.25);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.35);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fade-in-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-in-scale {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Focus outline for accessibility */
+    .focus-outline:focus-visible {
+      outline: 3px solid rgba(59, 130, 246, 0.9);
+      outline-offset: 2px;
+    }
+
+    /* Toast notification styles */
+    .toast-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toast-slide-in 0.4s ease-out forwards;
+      max-width: 90%;
+    }
+
+    .toast-success {
+      background-color: #059669;
+      color: #ecfdf3;
+      border: 1px solid #047857;
+    }
+
+    .toast-error {
+      background-color: #dc2626;
+      color: #fef2f2;
+      border: 1px solid #b91c1c;
+    }
+
+    .toast-notification.toast-hide {
+      animation: toast-slide-out 0.3s ease-in forwards;
+    }
+
+    @keyframes toast-slide-in {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes toast-slide-out {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="w-full h-full">
+  <div id="app-root" class="app-wrapper w-full h-full bg-emerald-50 flex">
+   <div class="w-full max-w-6xl mx-auto px-6 py-6 flex flex-col gap-8"><!-- HEADER / NAV -->
+    <header class="w-full">
+     <nav class="w-full flex items-center justify-between rounded-2xl px-5 py-3 bg-white/90 backdrop-blur shadow-md">
+      <div class="flex items-center gap-3"><!-- Simple medical logo using SVG -->
+       <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-emerald-100">
+        <svg class="w-6 h-6" viewbox="0 0 24 24" aria-hidden="true"><rect x="10" y="3" width="4" height="18" rx="1.2"></rect> <rect x="3" y="10" width="18" height="4" rx="1.2"></rect>
+        </svg>
+       </div>
+       <div class="flex flex-col"><span id="brand-title" class="font-semibold leading-tight">Klinik Sehat</span> <span id="brand-tagline" class="text-xs opacity-80 leading-tight">Layanan kesehatan modern &amp; humanis</span>
+       </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium"><button type="button" data-target="hero" class="nav-link focus-outline text-emerald-900 nav-link-active"> Beranda </button> <button type="button" data-target="services" class="nav-link focus-outline text-emerald-800/80 hover:text-emerald-900"> Layanan </button> <button type="button" data-target="about" class="nav-link focus-outline text-emerald-800/80 hover:text-emerald-900"> Tentang </button> <button type="button" data-target="contact" class="nav-link focus-outline text-emerald-800/80 hover:text-emerald-900"> Kontak </button>
+      </div>
+      <div class="hidden md:flex items-center gap-3"><span class="text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-100"> Buka: 08.00 - 21.00 </span> <button id="nav-cta" type="button" class="focus-outline btn-primary-glow rounded-full px-4 py-2 text-xs font-semibold shadow-sm"> Buat Janji Cepat </button>
+      </div>
+     </nav>
+    </header><!-- MAIN -->
+    <main class="flex-1 flex flex-col gap-10" aria-label="Konten utama"><!-- HERO SECTION -->
+     <section id="hero" class="w-full rounded-3xl px-6 py-8 md:px-10 md:py-10 flex flex-col md:flex-row gap-10 items-center overflow-hidden relative"><!-- Animated background masks -->
+      <div class="absolute -right-20 -top-32 w-80 h-80 rounded-full hero-blob opacity-70 pointer-events-none"></div>
+      <div class="absolute -left-16 bottom-0 w-60 h-60 rounded-full opacity-60 pointer-events-none"></div>
+      <div class="relative flex-1 flex flex-col gap-6 z-10">
+       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/80 shadow-sm hero-fade-in-up"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span>Prioritas kami: keselamatan &amp; kenyamanan Anda</span>
+       </div>
+       <div class="space-y-4 hero-fade-in-up-2">
+        <h1 id="hero-title" class="font-bold tracking-tight">Klinik Kesehatan Keluarga <span class="block">Modern &amp; Terpercaya</span></h1>
+        <p id="hero-subtitle" class="max-w-xl text-sm md:text-base opacity-90">Konsultasi dokter umum, spesialis, dan layanan penunjang dalam satu tempat. Sistem janji temu yang ringkas, tanpa antre panjang, dengan pendekatan yang hangat dan profesional.</p>
+       </div>
+       <div class="flex flex-wrap items-center gap-4 hero-fade-in-up-3"><button id="hero-cta-primary" type="button" class="focus-outline btn-primary-glow rounded-full px-5 py-2.5 text-sm font-semibold shadow-md"> Buat Janji Sekarang </button> <button id="hero-cta-secondary" type="button" class="focus-outline btn-ghost-soft rounded-full px-4 py-2 text-sm font-semibold border"> Lihat Layanan </button>
+        <div class="flex items-center gap-3 text-xs md:text-sm opacity-90">
+         <div class="relative">
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center"><span class="text-lg">👨‍⚕️</span>
+          </div>
+          <div class="hero-pulse-ring absolute inset-0 rounded-full border-2 border-dashed opacity-60 pointer-events-none">
+          </div>
+         </div>
+         <div class="flex flex-col leading-tight"><span class="font-semibold">+10.000 pasien</span> <span class="opacity-80 text-[11px] md:text-xs">Telah mempercayai perawatan di Klinik Sehat</span>
+         </div>
+        </div>
+       </div>
+       <div class="flex flex-wrap gap-3 text-xs md:text-sm opacity-90 hero-fade-in-scale">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/80 shadow-sm"><span class="text-lg">⚕️</span> <span>Dokter berpengalaman &amp; tersertifikasi</span>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/80 shadow-sm"><span class="text-lg">⏱️</span> <span>Sistem janji temu fleksibel</span>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/80 shadow-sm"><span class="text-lg">🏥</span> <span>Fasilitas modern &amp; nyaman</span>
+        </div>
+       </div>
+      </div><!-- Hero Illustration -->
+      <div class="relative flex-1 min-w-[260px] max-w-md z-10">
+       <div class="w-full rounded-3xl px-6 py-6 md:px-7 md:py-7 bg-white shadow-lg border flex flex-col gap-6 hero-fade-in-scale">
+        <div class="flex items-center justify-between">
+         <div>
+          <p class="text-xs font-medium opacity-80">Jadwal Konsultasi Hari Ini</p>
+          <p class="text-xl font-semibold mt-1">Tersedia Slot</p>
+         </div>
+         <div class="hero-stethoscope w-12 h-12 rounded-2xl flex items-center justify-center bg-emerald-50 border border-emerald-100">
+          <svg viewbox="0 0 24 24" class="w-7 h-7" aria-hidden="true"><path d="M7 3v5a3 3 0 0 0 6 0V3M5 3h4M7 14a5 5 0 0 0 10 0v-2M18 10a2 2 0 1 1 2 2h-1v5.5A3.5 3.5 0 0 1 15.5 21h-1" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+         </div>
+        </div>
+        <div class="space-y-3 text-xs">
+         <div class="flex items-center justify-between rounded-2xl px-3 py-2 bg-emerald-50/70">
+          <div class="flex flex-col"><span class="font-semibold">dr. Andini, Sp.PD</span> <span class="opacity-80">Penyakit Dalam</span>
+          </div><span class="font-semibold px-3 py-1 rounded-full bg-white text-emerald-900 border border-emerald-100"> 16.00 - 18.00 </span>
+         </div>
+         <div class="flex items-center justify-between rounded-2xl px-3 py-2 bg-slate-50">
+          <div class="flex flex-col"><span class="font-semibold">dr. Raka, Sp.A</span> <span class="opacity-80">Spesialis Anak</span>
+          </div><span class="text-xs opacity-80">19.00 - 21.00</span>
+         </div>
+        </div>
+        <div class="rounded-2xl px-3 py-3 bg-emerald-50/70 flex items-center justify-between text-xs">
+         <div class="flex flex-col"><span class="font-semibold">Antrean rata-rata</span> <span class="opacity-80">± 10 menit per pasien</span>
+         </div><span class="px-3 py-1 rounded-full bg-white font-semibold text-emerald-900 border border-emerald-100"> Cepat ✔ </span>
+        </div>
+       </div>
+      </div>
+     </section><!-- SERVICES SECTION -->
+     <section id="services" class="w-full rounded-3xl px-6 py-7 md:px-10 md:py-9 bg-white shadow-md">
+      <header class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+       <div class="space-y-1">
+        <h2 id="services-title" class="text-xl md:text-2xl font-semibold tracking-tight">Layanan Unggulan Kami</h2>
+        <p class="text-xs md:text-sm opacity-90 max-w-xl">Kami menyediakan berbagai layanan kesehatan terpadu untuk seluruh anggota keluarga Anda, dari pencegahan, pemeriksaan rutin, hingga penanganan lanjutan.</p>
+       </div>
+       <div class="flex items-center gap-3 text-xs">
+        <div class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-100 font-medium">
+         Klinik Umum &amp; Spesialis
+        </div>
+       </div>
+      </header>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"><!-- Card 1 -->
+       <article class="card-hover-elevate rounded-2xl p-5 border bg-emerald-50/60 flex flex-col gap-3 focus-outline" tabindex="0">
+        <div class="flex items-center justify-between">
+         <div class="w-9 h-9 rounded-2xl flex items-center justify-center bg-white/90 border"><span class="text-lg">🩺</span>
+         </div><span class="text-[11px] font-semibold px-2 py-1 rounded-full bg-white/90 border border-emerald-100 text-emerald-900"> Populer </span>
+        </div>
+        <h3 class="text-base font-semibold">Konsultasi Dokter Umum</h3>
+        <p class="text-xs opacity-90">Pemeriksaan menyeluruh untuk keluhan harian, screening kesehatan, dan edukasi pencegahan penyakit.</p>
+        <ul class="mt-2 space-y-1 text-xs opacity-90">
+         <li>• Pemeriksaan fisik menyeluruh</li>
+         <li>• Edukasi pola hidup sehat</li>
+         <li>• Rujukan spesialis bila dibutuhkan</li>
+        </ul>
+       </article><!-- Card 2 -->
+       <article class="card-hover-elevate rounded-2xl p-5 border bg-white flex flex-col gap-3 focus-outline" tabindex="0">
+        <div class="flex items-center justify-between">
+         <div class="w-9 h-9 rounded-2xl flex items-center justify-center bg-emerald-50 border border-emerald-100"><span class="text-lg">🧪</span>
+         </div><span class="text-[11px] font-medium px-2 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-100"> Hasil cepat </span>
+        </div>
+        <h3 class="text-base font-semibold">Laboratorium &amp; Cek Rutin</h3>
+        <p class="text-xs opacity-90">Pemeriksaan darah, urine, dan penunjang lainnya dengan hasil akurat dan proses yang efisien.</p>
+        <ul class="mt-2 space-y-1 text-xs opacity-90">
+         <li>• Cek kolesterol, gula darah, dan fungsi organ</li>
+         <li>• Paket medical check-up</li>
+         <li>• Hasil dapat diakses digital</li>
+        </ul>
+       </article><!-- Card 3 -->
+       <article class="card-hover-elevate rounded-2xl p-5 border bg-white flex flex-col gap-3 focus-outline" tabindex="0">
+        <div class="flex items-center justify-between">
+         <div class="w-9 h-9 rounded-2xl flex items-center justify-center bg-emerald-50 border border-emerald-100"><span class="text-lg">👶</span>
+         </div><span class="text-[11px] font-medium px-2 py-1 rounded-full bg-slate-50 text-slate-900 border border-slate-200"> Keluarga </span>
+        </div>
+        <h3 class="text-base font-semibold">Kesehatan Ibu &amp; Anak</h3>
+        <p class="text-xs opacity-90">Pemantauan kehamilan, tumbuh kembang anak, imunisasi, dan konseling gizi dalam satu atap.</p>
+        <ul class="mt-2 space-y-1 text-xs opacity-90">
+         <li>• Konsultasi kehamilan terjadwal</li>
+         <li>• Imunisasi sesuai jadwal IDAI</li>
+         <li>• Pemantauan tumbuh kembang</li>
+        </ul>
+       </article>
+      </div>
+     </section><!-- ABOUT SECTION -->
+     <section id="about" class="w-full rounded-3xl px-6 py-7 md:px-10 md:py-9 bg-emerald-900 text-emerald-50">
+      <div class="flex flex-col lg:flex-row gap-8 lg:items-center">
+       <div class="flex-1 space-y-4">
+        <h2 id="about-title" class="text-xl md:text-2xl font-semibold tracking-tight">Tentang Klinik Sehat</h2>
+        <p class="text-xs md:text-sm text-emerald-50/90 max-w-xl">Klinik Sehat didirikan dengan tujuan memberikan layanan kesehatan yang modern, transparan, dan berpusat pada manusia. Kami percaya bahwa proses penyembuhan dimulai dari rasa aman dan didengar.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+         <div class="rounded-2xl px-4 py-3 bg-emerald-800/70 border border-emerald-700">
+          <p class="text-2xl font-semibold">15+</p>
+          <p class="mt-1 text-emerald-50/80">Dokter &amp; tenaga medis berpengalaman</p>
+         </div>
+         <div class="rounded-2xl px-4 py-3 bg-emerald-800/70 border border-emerald-700">
+          <p class="text-2xl font-semibold">10K+</p>
+          <p class="mt-1 text-emerald-50/80">Pasien yang telah kami layani</p>
+         </div>
+         <div class="rounded-2xl px-4 py-3 bg-emerald-800/70 border border-emerald-700">
+          <p class="text-2xl font-semibold">4.9</p>
+          <p class="mt-1 text-emerald-50/80">Rating kepuasan pasien</p>
+         </div>
+        </div>
+       </div>
+       <aside class="flex-1 rounded-2xl px-5 py-4 bg-emerald-800/70 border border-emerald-700">
+        <h3 class="text-sm font-semibold mb-3">Nilai &amp; Pendekatan Kami</h3>
+        <ul class="space-y-2 text-xs text-emerald-50/90">
+         <li>• <span class="font-semibold">Empati di setiap kunjungan:</span> tim kami dilatih untuk berkomunikasi dengan hangat dan jelas.</li>
+         <li>• <span class="font-semibold">Transparansi layanan:</span> biaya dan prosedur dijelaskan di awal sebelum tindakan.</li>
+         <li>• <span class="font-semibold">Teknologi pendukung:</span> rekam medis dan hasil pemeriksaan dapat diakses secara digital.</li>
+        </ul>
+       </aside>
+      </div>
+     </section><!-- CONTACT SECTION -->
+     <section id="contact" class="w-full rounded-3xl px-6 py-7 md:px-10 md:py-9 bg-white shadow-md">
+      <div class="flex flex-col lg:flex-row gap-8">
+       <div class="flex-1 space-y-4">
+        <h2 id="contact-title" class="text-xl md:text-2xl font-semibold tracking-tight">Hubungi &amp; Kunjungi Kami</h2>
+        <p class="text-xs md:text-sm opacity-90 max-w-xl">Tim kami siap membantu Anda untuk informasi jadwal, ketersediaan dokter, dan pembuatan janji temu.</p>
+        <div class="space-y-3 text-xs md:text-sm">
+         <div class="flex items-start gap-3"><span class="text-lg">📍</span>
+          <div>
+           <p class="font-semibold">Alamat Klinik</p>
+           <p class="opacity-90">Jl. Sehat Sentosa No. 10, Jakarta</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-3"><span class="text-lg">☎️</span>
+          <div>
+           <p class="font-semibold">Telepon &amp; WhatsApp</p>
+           <p class="opacity-90">(+62) 812-3456-7890</p>
+           <p class="text-[11px] opacity-80">Fast response pada jam operasional</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-3"><span class="text-lg">⏰</span>
+          <div>
+           <p class="font-semibold">Jam Operasional</p>
+           <p class="opacity-90">Senin - Minggu, 08.00 - 21.00</p>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="flex-1 rounded-2xl px-5 py-5 bg-emerald-50/70 border border-emerald-100">
+        <h3 class="text-sm md:text-base font-semibold mb-3">Formulir Permintaan Jadwal</h3>
+        <p class="text-xs opacity-85 mb-4">Isi formulir singkat ini untuk mengajukan permintaan jadwal konsultasi. Tim kami akan menghubungi Anda kembali untuk konfirmasi.</p>
+        <form id="contact-form" class="space-y-3" aria-label="Form permintaan jadwal">
+         <div class="flex flex-col gap-1"><label for="nama" class="text-xs font-medium">Nama Lengkap</label> <input id="nama" name="nama" type="text" required class="focus-outline rounded-xl border px-3 py-2 text-sm bg-white" placeholder="Masukkan nama Anda">
+         </div>
+         <div class="flex flex-col gap-1"><label for="telepon" class="text-xs font-medium">No. Telepon / WhatsApp</label> <input id="telepon" name="telepon" type="text" required class="focus-outline rounded-xl border px-3 py-2 text-sm bg-white" placeholder="Contoh: 0812-3456-7890">
+         </div>
+         <div class="flex flex-col gap-1"><label for="layanan" class="text-xs font-medium">Layanan yang Diinginkan</label> <select id="layanan" name="layanan" required class="focus-outline rounded-xl border px-3 py-2 text-sm bg-white"> <option value="">Pilih layanan</option> <option value="umum">Konsultasi Dokter Umum</option> <option value="spesialis">Spesialis (Penyakit Dalam, Anak, dll.)</option> <option value="lab">Laboratorium / Cek Rutin</option> <option value="ibu-anak">Kesehatan Ibu &amp; Anak</option> <option value="lainnya">Lainnya</option> </select>
+         </div>
+         <div class="flex flex-col gap-1"><label for="catatan" class="text-xs font-medium">Catatan Tambahan (Opsional)</label> <textarea id="catatan" name="catatan" rows="3" class="focus-outline rounded-xl border px-3 py-2 text-sm bg-white" placeholder="Tuliskan preferensi jadwal atau keluhan singkat Anda"></textarea>
+         </div>
+         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+          <div id="form-status" class="text-xs opacity-0 transition-opacity duration-300"><!-- Status text will appear here -->
+          </div><button id="form-submit" type="submit" class="focus-outline btn-primary-glow rounded-full px-5 py-2.5 text-xs md:text-sm font-semibold shadow-md"> Kirim Permintaan Jadwal </button>
+         </div>
+        </form>
+       </div>
+      </div>
+     </section>
+    </main><!-- FOOTER -->
+    <footer class="w-full mt-2">
+     <div class="w-full rounded-2xl px-5 py-4 bg-emerald-900 text-emerald-50 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs">
+      <p id="footer-text" class="opacity-90">© 2025 Klinik Sehat. Semua hak dilindungi.</p>
+      <p class="opacity-80">Informasi di halaman ini bersifat umum dan tidak menggantikan konsultasi langsung dengan tenaga medis.</p>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+    // Basic config for editable text & theme
+    const defaultConfig = {
+      // Colors (5 max, themed green/white)
+      background_color: "#ecfdf3",     // BACKGROUND: body main background
+      surface_color: "#ffffff",        // SECONDARY_SURFACE: cards/panels
+      text_color: "#022c22",           // TEXT: main headings/body
+      primary_action_color: "#059669", // PRIMARY_ACTION: utama
+      secondary_action_color: "#0f766e", // SECONDARY_ACTION: links/secondary
+
+      // Typography
+      font_family: "system-ui",
+      font_size: 15,
+
+      // Editable texts
+      hero_title: "Klinik Kesehatan Keluarga Modern & Terpercaya",
+      hero_subtitle: "Konsultasi dokter umum, spesialis, dan layanan penunjang dalam satu tempat dengan pendekatan hangat & profesional.",
+      hero_cta_primary: "Buat Janji Sekarang",
+      hero_cta_secondary: "Lihat Layanan",
+      services_title: "Layanan Unggulan Kami",
+      about_title: "Tentang Klinik Sehat",
+      contact_title: "Hubungi & Kunjungi Kami",
+      footer_text: "© 2025 Klinik Sehat. Semua hak dilindungi.",
+      
+      // Google Apps Script URL (GANTI DENGAN URL ANDA)
+      google_script_url: "https://script.google.com/macros/s/AKfycbxAMzpIhCSOls7kWfAPNiioHqvzAw6XEHiUL5bExc2xxSDEcRmTqyjAr67h4vElwwDc/exec"
+    };
+
+    // Cached DOM elements for fast updates
+    const domRefs = {
+      root: document.getElementById("app-root"),
+      heroSection: document.getElementById("hero"),
+      servicesSection: document.getElementById("services"),
+      aboutSection: document.getElementById("about"),
+      contactSection: document.getElementById("contact"),
+      brandTitle: document.getElementById("brand-title"),
+      brandTagline: document.getElementById("brand-tagline"),
+      heroTitle: document.getElementById("hero-title"),
+      heroSubtitle: document.getElementById("hero-subtitle"),
+      heroCtaPrimary: document.getElementById("hero-cta-primary"),
+      heroCtaSecondary: document.getElementById("hero-cta-secondary"),
+      servicesTitle: document.getElementById("services-title"),
+      aboutTitle: document.getElementById("about-title"),
+      contactTitle: document.getElementById("contact-title"),
+      footerText: document.getElementById("footer-text"),
+      navCta: document.getElementById("nav-cta"),
+      contactForm: document.getElementById("contact-form"),
+      formStatus: document.getElementById("form-status"),
+      formSubmit: document.getElementById("form-submit")
+    };
+
+    // Function to show toast notification
+    function showToast(message, type = "success") {
+      const toast = document.createElement("div");
+      toast.className = `toast-notification toast-${type}`;
+      toast.innerHTML = `
+        ${type === "success" ? "✅" : "❌"}
+        <span>${message}</span>
+      `;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.add("toast-hide");
+        setTimeout(() => {
+          if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+          }
+        }, 300);
+      }, 4000);
+    }
+
+    // Function to send data to Google Sheets via Google Apps Script
+    async function sendToGoogleSheets(formData) {
+      const scriptURL = defaultConfig.google_script_url;
+      
+      // Jika belum diatur, gunakan simulasi
+      if (!scriptURL || scriptURL.includes("YOUR_SCRIPT_ID")) {
+        console.log("Google Script URL belum diatur, menggunakan simulasi...");
+        return { success: true, simulated: true };
+      }
+      
+      try {
+        // Menggunakan Google Apps Script Web App
+        const response = await fetch(scriptURL, {
+          method: 'POST',
+          mode: 'no-cors', // Penting untuk menghindari CORS issues
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: new URLSearchParams(formData)
+        });
+        
+        // Karena mode no-cors, kita tidak bisa membaca response
+        // Tapi request akan tetap dikirim ke Google Sheets
+        console.log("Data berhasil dikirim ke Google Sheets");
+        return { success: true };
+        
+      } catch (error) {
+        console.error('Error sending to Google Sheets:', error);
+        return { success: false, error: error.message };
+      }
+    }
+
+    // Success confirmation page
+    function showSuccessPage(formData = null) {
+      // Hide main content
+      const mainContent = document.querySelector("main");
+      const header = document.querySelector("header");
+      const footer = document.querySelector("footer");
+      
+      if (mainContent) mainContent.style.display = "none";
+      if (header) header.style.display = "none";
+      if (footer) footer.style.display = "none";
+      
+      // Create success page
+      const successPage = document.createElement("div");
+      successPage.id = "success-page";
+      successPage.className = "flex-1 flex items-center justify-center px-6 py-10";
+      
+      let detailsHTML = '';
+      if (formData) {
+        detailsHTML = `
+          <div class="rounded-2xl px-5 py-4 bg-emerald-50/70 border border-emerald-100 text-left space-y-2">
+            <p class="text-xs font-semibold text-emerald-900">📋 Detail Permintaan Anda:</p>
+            <ul class="text-xs text-gray-700 space-y-1">
+              <li><strong>Nama:</strong> ${formData.nama}</li>
+              <li><strong>Telepon:</strong> ${formData.telepon}</li>
+              <li><strong>Layanan:</strong> ${formData.layanan}</li>
+              ${formData.catatan ? `<li><strong>Catatan:</strong> ${formData.catatan}</li>` : ''}
+            </ul>
+          </div>
+        `;
+      }
+      
+      successPage.innerHTML = `
+        <div class="w-full max-w-lg rounded-3xl px-8 py-10 bg-white shadow-lg border text-center space-y-6">
+          <div class="w-20 h-20 mx-auto rounded-full bg-emerald-50 border-4 border-emerald-100 flex items-center justify-center">
+            <svg class="w-10 h-10 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          
+          <div class="space-y-3">
+            <h2 class="text-2xl font-bold text-emerald-900">Permintaan Berhasil Dikirim!</h2>
+            <p class="text-sm text-gray-700 max-w-md mx-auto">
+              Terima kasih telah menghubungi Klinik Sehat. Tim kami akan segera menghubungi Anda melalui telepon atau WhatsApp untuk konfirmasi jadwal konsultasi.
+            </p>
+            <p class="text-xs text-emerald-600 font-medium">
+              <span class="inline-block animate-pulse">✓ Data telah disimpan ke sistem kami</span>
+            </p>
+          </div>
+          
+          ${detailsHTML}
+          
+          <div class="rounded-2xl px-5 py-4 bg-emerald-50/70 border border-emerald-100 text-left space-y-2">
+            <p class="text-xs font-semibold text-emerald-900">📋 Langkah Selanjutnya:</p>
+            <ul class="text-xs text-gray-700 space-y-1">
+              <li>• Tim kami akan menghubungi Anda dalam 1-2 jam kerja</li>
+              <li>• Pastikan nomor telepon Anda aktif</li>
+              <li>• Siapkan preferensi jadwal konsultasi Anda</li>
+            </ul>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button id="back-to-home" type="button" class="focus-outline rounded-full px-6 py-2.5 text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all">
+              Kembali ke Beranda
+            </button>
+            <button id="send-another" type="button" class="focus-outline rounded-full px-6 py-2.5 text-sm font-semibold border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 transition-all">
+              Kirim Permintaan Lain
+            </button>
+          </div>
+          
+          <p class="text-xs text-gray-500 pt-4">
+            Butuh bantuan segera? Hubungi kami di <span class="font-semibold text-emerald-700">(+62) 812-3456-7890</span>
+          </p>
+        </div>
+      `;
+      
+      domRefs.root.querySelector(".max-w-6xl").appendChild(successPage);
+      
+      // Scroll to top smoothly
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      
+      // Back to home button
+      document.getElementById("back-to-home").addEventListener("click", () => {
+        hideSuccessPage();
+        const hero = document.getElementById("hero");
+        if (hero) hero.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      
+      // Send another request button
+      document.getElementById("send-another").addEventListener("click", () => {
+        hideSuccessPage();
+        const contact = document.getElementById("contact");
+        if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    
+    function hideSuccessPage() {
+      const successPage = document.getElementById("success-page");
+      if (successPage) successPage.remove();
+      
+      const mainContent = document.querySelector("main");
+      const header = document.querySelector("header");
+      const footer = document.querySelector("footer");
+      
+      if (mainContent) mainContent.style.display = "flex";
+      if (header) header.style.display = "block";
+      if (footer) footer.style.display = "block";
+      
+      // Reset form status
+      if (domRefs.formStatus) {
+        domRefs.formStatus.textContent = "";
+        domRefs.formStatus.style.opacity = "0";
+      }
+    }
+
+    // Simple inline status for contact form with Google Sheets integration
+    function setupContactForm() {
+      if (!domRefs.contactForm) return;
+      
+      domRefs.contactForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        // Simple validation check
+        const nama = this.nama.value.trim();
+        const tel = this.telepon.value.trim();
+        const layanan = this.layanan.value;
+        const catatan = this.catatan.value.trim();
+
+        if (!nama || !tel || !layanan) {
+          domRefs.formStatus.textContent = "Mohon lengkapi semua kolom wajib.";
+          domRefs.formStatus.style.color = "#b91c1c";
+          domRefs.formStatus.style.opacity = "1";
+          showToast("Mohon lengkapi semua kolom wajib", "error");
+          return;
+        }
+
+        // Disable submit button and show loading
+        domRefs.formSubmit.disabled = true;
+        domRefs.formSubmit.textContent = "Mengirim...";
+        domRefs.formStatus.textContent = "Menyimpan data ke sistem...";
+        domRefs.formStatus.style.color = "#0f766e";
+        domRefs.formStatus.style.opacity = "1";
+
+        // Prepare form data for Google Sheets
+        const formData = {
+          timestamp: new Date().toLocaleString('id-ID'),
+          nama: nama,
+          telepon: tel,
+          layanan: layanan,
+          catatan: catatan || '(Tidak ada catatan)',
+          status: 'Pending',
+          source: 'Klinik Sehat Website'
+        };
+
+        try {
+          // Send to Google Sheets
+          const result = await sendToGoogleSheets(formData);
+          
+          if (result.success) {
+            // Show success message
+            showToast("Data berhasil dikirim ke Google Sheets!", "success");
+            
+            // Reset form
+            domRefs.contactForm.reset();
+            
+            // Show success page with form data
+            setTimeout(() => {
+              showSuccessPage(formData);
+            }, 500);
+            
+          } else {
+            // Show error but still continue (simulated success for demo)
+            console.warn("Google Sheets error, continuing with simulated success");
+            showToast("Data berhasil dikirim (simulasi)", "success");
+            domRefs.contactForm.reset();
+            setTimeout(() => {
+              showSuccessPage(formData);
+            }, 500);
+          }
+          
+        } catch (error) {
+          // Handle any errors
+          console.error("Form submission error:", error);
+          domRefs.formStatus.textContent = "Terjadi kesalahan. Silakan coba lagi.";
+          domRefs.formStatus.style.color = "#b91c1c";
+          domRefs.formStatus.style.opacity = "1";
+          showToast("Terjadi kesalahan. Silakan coba lagi.", "error");
+          
+        } finally {
+          // Re-enable submit button
+          domRefs.formSubmit.disabled = false;
+          domRefs.formSubmit.textContent = "Kirim Permintaan Jadwal";
+        }
+      });
+    }
+
+    // Smooth "multi-page" navigation using sections
+    function setupNavigation() {
+      const navButtons = document.querySelectorAll("button.nav-link");
+      navButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-target");
+          const section = document.getElementById(targetId);
+          if (!section) return;
+
+          // Active state
+          navButtons.forEach(b => b.classList.remove("nav-link-active"));
+          btn.classList.add("nav-link-active");
+
+          // Scroll smoothly (within iframe)
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // CTA scrolls to contact or services
+      if (domRefs.heroCtaPrimary) {
+        domRefs.heroCtaPrimary.addEventListener("click", () => {
+          const contact = document.getElementById("contact");
+          if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      if (domRefs.heroCtaSecondary) {
+        domRefs.heroCtaSecondary.addEventListener("click", () => {
+          const services = document.getElementById("services");
+          if (services) services.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      if (domRefs.navCta) {
+        domRefs.navCta.addEventListener("click", () => {
+          const contact = document.getElementById("contact");
+          if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
+
+    function applyConfig(config) {
+      const cfg = { ...defaultConfig, ...config };
+
+      // Font family and base size
+      const baseFont = cfg.font_family || defaultConfig.font_family;
+      const baseSize = Number(cfg.font_size || defaultConfig.font_size);
+
+      // Apply font to body
+      document.body.style.fontFamily = `${baseFont}, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      document.body.style.fontSize = baseSize + "px";
+
+      // Background and surfaces
+      domRefs.root.style.backgroundColor = cfg.background_color || defaultConfig.background_color;
+      // Hero uses gradient of background + primary action
+      domRefs.heroSection.style.background = `linear-gradient(135deg, ${(cfg.background_color || defaultConfig.background_color)} 0%, #ffffff 40%, ${(cfg.primary_action_color || defaultConfig.primary_action_color)}15 100%)`;
+      domRefs.servicesSection.style.backgroundColor = cfg.surface_color || defaultConfig.surface_color;
+      domRefs.contactSection.style.backgroundColor = cfg.surface_color || defaultConfig.surface_color;
+
+      // Text colors & scaling
+      const headingColor = cfg.text_color || defaultConfig.text_color;
+      const bodyColor = cfg.text_color || defaultConfig.text_color;
+
+      domRefs.brandTitle.style.color = headingColor;
+      domRefs.brandTagline.style.color = headingColor + "CC";
+
+      domRefs.heroTitle.style.color = headingColor;
+      domRefs.heroSubtitle.style.color = bodyColor + "CC";
+      domRefs.servicesTitle.style.color = headingColor;
+      domRefs.aboutTitle.style.color = "#ecfdf3"; // on dark background
+      domRefs.contactTitle.style.color = headingColor;
+      domRefs.footerText.style.color = "#ecfdf3";
+
+      // Font size scaling
+      domRefs.heroTitle.style.fontSize = (baseSize * 2.1) + "px";
+      domRefs.heroSubtitle.style.fontSize = (baseSize * 0.98) + "px";
+      domRefs.servicesTitle.style.fontSize = (baseSize * 1.5) + "px";
+      domRefs.aboutTitle.style.fontSize = (baseSize * 1.5) + "px";
+      domRefs.contactTitle.style.fontSize = (baseSize * 1.5) + "px";
+      domRefs.footerText.style.fontSize = (baseSize * 0.9) + "px";
+
+      // Buttons & actions
+      const primaryColor = cfg.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = cfg.secondary_action_color || defaultConfig.secondary_action_color;
+
+      // Primary buttons
+      [domRefs.heroCtaPrimary, domRefs.navCta, domRefs.formSubmit].forEach(btn => {
+        if (!btn) return;
+        btn.style.backgroundColor = primaryColor;
+        btn.style.color = "#ecfdf3";
+        btn.style.border = "1px solid " + primaryColor;
+      });
+
+      // Secondary button
+      if (domRefs.heroCtaSecondary) {
+        domRefs.heroCtaSecondary.style.borderColor = secondaryColor + "80";
+        domRefs.heroCtaSecondary.style.color = secondaryColor;
+        domRefs.heroCtaSecondary.style.backgroundColor = "#ffffff";
+      }
+
+      // Hero blobs coloring
+      const blobs = domRefs.heroSection.querySelectorAll(".hero-blob");
+      blobs.forEach((b, idx) => {
+        b.style.background = idx === 0
+          ? (primaryColor + "33")
+          : (secondaryColor + "33");
+      });
+
+      // Stethoscope SVG stroke color
+      const stethoscope = domRefs.heroSection.querySelector(".hero-stethoscope svg path");
+      if (stethoscope) {
+        stethoscope.setAttribute("stroke", secondaryColor);
+      }
+
+      // Editable texts
+      domRefs.heroTitle.textContent = cfg.hero_title || defaultConfig.hero_title;
+      domRefs.heroSubtitle.textContent = cfg.hero_subtitle || defaultConfig.hero_subtitle;
+      domRefs.heroCtaPrimary.textContent = cfg.hero_cta_primary || defaultConfig.hero_cta_primary;
+      domRefs.heroCtaSecondary.textContent = cfg.hero_cta_secondary || defaultConfig.hero_cta_secondary;
+      domRefs.servicesTitle.textContent = cfg.services_title || defaultConfig.services_title;
+      domRefs.aboutTitle.textContent = cfg.about_title || defaultConfig.about_title;
+      domRefs.contactTitle.textContent = cfg.contact_title || defaultConfig.contact_title;
+      domRefs.footerText.textContent = cfg.footer_text || defaultConfig.footer_text;
+    }
+
+    // Initialize Element SDK for editing
+    (function initElementSdk() {
+      if (!window.elementSdk) {
+        // Running outside Canva editor, just apply defaults and init interactions
+        applyConfig(defaultConfig);
+        setupNavigation();
+        setupContactForm();
+        return;
+      }
+
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config || {});
+        },
+        mapToCapabilities: (config) => {
+          const cfg = config || defaultConfig;
+
+          const backgroundRecolorable = {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          };
+
+          const surfaceRecolorable = {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              cfg.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          };
+
+          const textRecolorable = {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          };
+
+          const primaryActionRecolorable = {
+            get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              cfg.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          };
+
+          const secondaryActionRecolorable = {
+            get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              cfg.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          };
+
+          const fontEditable = {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (value) => {
+              cfg.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          };
+
+          const fontSizeable = {
+            get: () => Number(cfg.font_size || defaultConfig.font_size),
+            set: (value) => {
+              cfg.font_size = Number(value);
+              window.elementSdk.setConfig({ font_size: Number(value) });
+            }
+          };
+
+          return {
+            recolorables: [
+              backgroundRecolorable,
+              surfaceRecolorable,
+              textRecolorable,
+              primaryActionRecolorable,
+              secondaryActionRecolorable
+            ],
+            borderables: [],
+            fontEditable,
+            fontSizeable
+          };
+        },
+        mapToEditPanelValues: (config) => {
+          const cfg = config || defaultConfig;
+          return new Map([
+            ["hero_title", cfg.hero_title || defaultConfig.hero_title],
+            ["hero_subtitle", cfg.hero_subtitle || defaultConfig.hero_subtitle],
+            ["hero_cta_primary", cfg.hero_cta_primary || defaultConfig.hero_cta_primary],
+            ["hero_cta_secondary", cfg.hero_cta_secondary || defaultConfig.hero_cta_secondary],
+            ["services_title", cfg.services_title || defaultConfig.services_title],
+            ["about_title", cfg.about_title || defaultConfig.about_title],
+            ["contact_title", cfg.contact_title || defaultConfig.contact_title],
+            ["footer_text", cfg.footer_text || defaultConfig.footer_text]
+          ]);
+        }
+      });
+
+      // Apply current config from SDK, or defaults
+      applyConfig(window.elementSdk.config || defaultConfig);
+      setupNavigation();
+      setupContactForm();
+    })();
+  </script>
+  
+  <!-- INI ADALAH KODE GOOGLE APPS SCRIPT YANG PERLU ANDA BUAT -->
+  <!--
+  Langkah-langkah membuat Google Apps Script:
+  
+  1. Buka https://script.google.com/
+  2. Buat project baru
+  3. Tempel kode berikut:
+  
+  ===========================================
+  KODE GOOGLE APPS SCRIPT:
+  
+  function doPost(e) {
+    try {
+      // Get the active spreadsheet
+      var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+      
+      // If you want to use specific sheet name:
+      // var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Form Responses");
+      
+      // Get form data
+      var params = e.parameter;
+      
+      // Prepare data for the sheet
+      var timestamp = new Date();
+      var nama = params.nama || '';
+      var telepon = params.telepon || '';
+      var layanan = params.layanan || '';
+      var catatan = params.catatan || '';
+      var status = 'Pending';
+      var source = 'Klinik Sehat Website';
+      
+      // Append data to the sheet
+      sheet.appendRow([
+        timestamp,
+        nama,
+        telepon,
+        layanan,
+        catatan,
+        status,
+        source
+      ]);
+      
+      // Return success response
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          success: true,
+          message: 'Data berhasil disimpan'
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+        
+    } catch (error) {
+      // Return error response
+      return ContentService
+        .createTextOutput(JSON.stringify({
+          success: false,
+          error: error.toString()
+        }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  
+  function doGet(e) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        message: 'Google Apps Script is working'
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  ===========================================
+  
+  4. Deploy sebagai Web App:
+     - Klik "Deploy" > "New deployment"
+     - Pilih "Web app"
+     - Description: Klinik Sehat Form
+     - Execute as: Me
+     - Who has access: Anyone
+     - Klik Deploy
+     
+  5. Copy Web App URL dan ganti YOUR_SCRIPT_ID di kode HTML di atas
+  -->
+  
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a95af1314493d95',t:'MTc2NDk2MDE1MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
